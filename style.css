@@ -1,0 +1,193 @@
+/* Reset Geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    overflow: hidden;
+    background: #0f0a06;
+    font-family: 'Impact', 'Segoe UI', sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('assets/background.png');
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.7);
+}
+
+/* Placar e Barra Superior */
+#ui {
+    position: absolute;
+    width: 100%;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.hidden-ui {
+    opacity: 0;
+}
+
+.stat-box {
+    color: #fff;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+}
+
+#settings-btn {
+    font-size: 38px;
+    cursor: pointer;
+    pointer-events: all;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));
+    transition: transform 0.3s ease;
+}
+
+#settings-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* --- TELA INICIAL (MENU PRINCIPAL) --- */
+#start-screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(10, 7, 5, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 25;
+    transition: opacity 0.5s ease;
+}
+
+.menu-box {
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.game-title {
+    color: white;
+    font-size: 84px;
+    line-height: 75px;
+    letter-spacing: 4px;
+    text-shadow: 4px 4px 0px #000;
+}
+
+.game-title .highlight {
+    color: #ff4d4d;
+    text-shadow: 0 0 20px rgba(255, 77, 77, 0.8), 4px 4px 0px #000;
+}
+
+.subtitle {
+    color: #ccc;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.play-btn {
+    background: linear-gradient(135deg, #ff4d4d, #cc1414);
+    font-size: 28px;
+    padding: 16px 60px;
+    border-radius: 50px;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 25px rgba(255, 77, 77, 0.5);
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+/* Menu Lateral */
+#sidebar {
+    position: absolute;
+    top: 0; right: 0;
+    width: 320px; height: 100%;
+    background: rgba(15, 10, 7, 0.92);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 50px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 20;
+    transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+    border-left: 4px solid #ff4d4d;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.7);
+}
+
+#sidebar.hidden { transform: translateX(100%); }
+#sidebar h2 { font-size: 26px; text-align: center; }
+.divider { height: 2px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent); margin: 5px 0; }
+.char-options { display: flex; flex-direction: column; gap: 15px; }
+
+button {
+    padding: 16px;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.5); }
+.btn-teto { background: linear-gradient(135deg, #ff4d4d, #991a1a); box-shadow: 0 4px 15px rgba(255, 77, 77, 0.3); }
+.btn-miku { background: linear-gradient(135deg, #00f2ff, #007c85); color: #000; font-weight: 800; box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3); }
+.close-btn { background: #26190e; margin-top: auto; }
+
+/* TELA DE GAME OVER PREMIUM */
+#game-over-screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    transition: opacity 0.4s ease;
+}
+
+.game-over-hidden { opacity: 0; pointer-events: none; }
+
+.game-over-box {
+    background: linear-gradient(135deg, #1f140c, #0f0a06);
+    border: 3px solid #ff4d4d;
+    border-radius: 24px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 77, 77, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#game-over-screen:not(.game-over-hidden) .game-over-box { transform: scale(1); }
+.game-over-box h1 { color: #ff4d4d; font-size: 48px; letter-spacing: 3px; margin-bottom: 10px; text-shadow: 0 0 15px rgba(255, 77, 77, 0.5); }
+.game-over-box p { color: #8c7665; font-size: 18px; text-transform: uppercase; margin-top: 15px; font-family: 'Segoe UI', sans-serif; }
+#final-score { color: #fff; font-size: 64px; margin-bottom: 25px; text-shadow: 2px 2px 0px #000; }
+.retry-btn { background: linear-gradient(135deg, #ff4d4d, #cc2424); font-size: 18px; padding: 14px 40px; border-radius: 50px; box-shadow: 0 5px 20px rgba(255, 77, 77, 0.4); }
+
+/* Animações */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 77, 77, 0.5); } 50% { transform: scale(1.05); box-shadow: 0 8px 35px rgba(255, 77, 77, 0.8); } 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 77, 77, 0.5); } }
+
+#explosion-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.gif-explosion { position: absolute; transform: translate(-50%, -50%); width: 240px; height: 240px; }
+
+canvas { display: block; cursor: none; }

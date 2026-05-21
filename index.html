@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Ninja Mod: Teto & Miku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="ui" class="hidden-ui">
+            <div class="stat-box">PONTOS: <span id="score">0</span></div>
+            <div id="settings-btn" onclick="toggleMenu()">⚙️</div>
+            <div class="stat-box">VIDAS: <span id="lives">3</span></div>
+        </div>
+
+        <div id="start-screen">
+            <div class="menu-box">
+                <h1 class="game-title">VOCALOID<br><span class="highlight">SLASH</span></h1>
+                <p class="subtitle">Mod: Kasane Teto & Hatsune Miku</p>
+                <button class="play-btn" onclick="startGame()">JOGAR</button>
+            </div>
+        </div>
+
+        <div id="sidebar" class="hidden">
+            <h2>CUSTOMIZAÇÃO</h2>
+            <div class="divider"></div>
+            <p>Selecione seu Ninja:</p>
+            <div class="char-options">
+                <button class="btn-teto" onclick="changeChar('teto')">KASANE TETO</button>
+                <button class="btn-miku" onclick="changeChar('miku')">HATSUNE MIKU</button>
+            </div>
+            <button class="close-btn" onclick="toggleMenu()">VOLTAR AO JOGO</button>
+        </div>
+
+        <div id="game-over-screen" class="game-over-hidden">
+            <div class="game-over-box">
+                <h1>FIM DE JOGO</h1>
+                <div class="divider"></div>
+                <p>Sua Pontuação</p>
+                <div id="final-score">0</div>
+                <button class="retry-btn" onclick="resetGame()">TENTAR NOVAMENTE</button>
+            </div>
+        </div>
+
+        <div id="explosion-container"></div>
+
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
